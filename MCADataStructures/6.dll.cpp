@@ -32,6 +32,8 @@ void insertbetween(Node*a, Node*b, int x){
     n->data=x;
     n->prev=a;
     n->next=b;
+    a->next=n;
+    b->prev=n;
 }
 
 //insert at front
@@ -131,8 +133,6 @@ void destroylist(Node *head){
     }
     free(head);
 }
-
-
 
 int main(){
     Node *head=createheader();
