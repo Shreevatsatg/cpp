@@ -11,6 +11,7 @@ linked list functions :
 5. delete from front (pop front)
 6. delete from rear (pop back)
 7. delete by key
+8. sort using bubble sort
 */
 
 struct node{
@@ -48,6 +49,17 @@ void insertatrear(node*& head, int val){
     current->next=newnode;
 }
 
+void insertatrearwithtail(node*& head, node*& tail, int val){
+    node* newnode=new node(val);
+    if(head==nullptr){
+        head=newnode;
+        tail=newnode;
+        return;
+    }
+    tail->next=newnode;
+    tail=newnode;
+}
+
 void insertatposition(node*& head, int val, int pos){
     if(pos<1){
         cout<<"Invalid position"<<endl;
@@ -82,6 +94,23 @@ void insertinsorted(node*& head, int val){
     }
     newnode->next=current->next;
     current->next=newnode;
+}
+
+void sortlist(node* head){
+    int swapped;
+    do{
+        swapped=0;
+        node* current=head;
+        while(current!=nullptr && current->next!=nullptr){
+            if(current->data>current->next->data){
+                int temp=current->data;
+                current->data=current->next->data;
+                current->next->data=temp;
+                swapped=1;
+            }
+            current=current->next;
+        }
+    }while(swapped);
 }
 
 void deletefromfront(node*& head){
@@ -176,6 +205,24 @@ int main(){
     cout<<"After delete by key (20): ";
     printlist(head);
 
+    node* tailHead=nullptr;
+    node* tail=nullptr;
+    insertatrearwithtail(tailHead,tail,10);
+    insertatrearwithtail(tailHead,tail,20);
+    insertatrearwithtail(tailHead,tail,30);
+    cout<<"List built with head+tail insertion: ";
+    printlist(tailHead);
+
+    node* unsortedHead=nullptr;
+    insertatrear(unsortedHead,30);
+    insertatrear(unsortedHead,10);
+    insertatrear(unsortedHead,20);
+    cout<<"Before linked-list sort: ";
+    printlist(unsortedHead);
+    sortlist(unsortedHead);
+    cout<<"After linked-list bubble sort: ";
+    printlist(unsortedHead);
+
     return 0;
 }
 
@@ -195,6 +242,7 @@ c implementation for reference
 // 5. delete from front (pop front)
 // 6. delete from rear (pop back)
 // 7. delete by key
+// 8. sort using bubble sort
 
 typedef struct node {
     int data;
@@ -242,6 +290,17 @@ void insertatrear(node** head, int val) {
     current->next = newnode;
 }
 
+void insertatrearwithtail(node** head, node** tail, int val) {
+    node* newnode = createnode(val);
+    if (*head == NULL) {
+        *head = newnode;
+        *tail = newnode;
+        return;
+    }
+    (*tail)->next = newnode;
+    *tail = newnode;
+}
+
 void insertatposition(node** head, int val, int pos) {
     if (pos < 1) {
         printf("Invalid position\n");
@@ -277,6 +336,23 @@ void insertinsorted(node** head, int val) {
     }
     newnode->next = current->next;
     current->next = newnode;
+}
+
+void sortlist(node* head) {
+    int swapped;
+    do {
+        swapped = 0;
+        node* current = head;
+        while (current != NULL && current->next != NULL) {
+            if (current->data > current->next->data) {
+                int temp = current->data;
+                current->data = current->next->data;
+                current->next->data = temp;
+                swapped = 1;
+            }
+            current = current->next;
+        }
+    } while (swapped);
 }
 
 void deletefromfront(node** head) {
@@ -370,6 +446,24 @@ int main() {
     deletebykey(&head, 20);
     printf("After delete by key (20): ");
     printlist(head);
+
+    node* tailHead = NULL;
+    node* tail = NULL;
+    insertatrearwithtail(&tailHead, &tail, 10);
+    insertatrearwithtail(&tailHead, &tail, 20);
+    insertatrearwithtail(&tailHead, &tail, 30);
+    printf("List built with head+tail insertion: ");
+    printlist(tailHead);
+
+    node* unsortedHead = NULL;
+    insertatrear(&unsortedHead, 30);
+    insertatrear(&unsortedHead, 10);
+    insertatrear(&unsortedHead, 20);
+    printf("Before linked-list sort: ");
+    printlist(unsortedHead);
+    sortlist(unsortedHead);
+    printf("After linked-list bubble sort: ");
+    printlist(unsortedHead);
 
     return 0;
 }
